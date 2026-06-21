@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JK HOST BR - Alta Performance</title>
+    <style>
+        /* Estilização Geral (Tema Gamer Premium) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0b0f;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header com Imagem de Fundo Profissional */
+        header {
+            background-image: linear-gradient(to bottom, rgba(22, 22, 31, 0.8), #0b0b0f), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 3px solid #00bcff;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #00bcff;
+            font-size: 3rem;
+            text-shadow: 0 0 15px rgba(0, 188, 255, 0.6);
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #ffffff;
+            margin-top: 50px;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #1a1a24;
+            padding-bottom: 15px;
+        }
+
+        /* Área dos Planos Estilo Glassmorphism */
+        .planos-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .card-plano {
+            background: linear-gradient(145deg, #14141f, #1a1a26);
+            border: 1px solid #252538;
+            border-radius: 12px;
+            padding: 35px 25px;
+            width: 280px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .card-plano:hover {
+            transform: translateY(-8px);
+            border-color: #00bcff;
+            box-shadow: 0 15px 30px rgba(0, 188, 255, 0.2);
+        }
+
+        .card-plano h3 {
+            color: #00bcff;
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        .preco {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 20px 0;
+            color: #fff;
+        }
+
+        .recursos {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .recursos li {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #dddddd;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Botões Modernos */
+        .btn-comprar {
+            background: linear-gradient(90deg, #00bcff, #008ecc);
+            color: #fff;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            width: 85%;
+            transition: background 0.3s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(0, 188, 255, 0.3);
+        }
+
+        .btn-comprar:hover {
+            background: linear-gradient(90deg, #00d2ff, #00bcff);
+            transform: scale(1.02);
+        }
+
+        /* Customização para os Cards de IA */
+        .btn-ia {
+            background: linear-gradient(90deg, #a855f7, #7c3aed);
+            box-shadow: 0 4px 10px rgba(168, 85, 247, 0.3);
+        }
+        .btn-ia:hover {
+            background: linear-gradient(90deg, #c084fc, #a855f7);
+        }
+        .card-ia {
+            border-color: #4c1d95;
+        }
+        .card-ia:hover {
+            border-color: #a855f7;
+            box-shadow: 0 15px 30px rgba(168, 85, 247, 0.2);
+        }
+
+        /* JANELA DO CHAT DE IA INTERNO */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 450px;
+            background-color: #111116;
+            border: 2px solid #a855f7;
+            border-radius: 12px;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+            z-index: 1000;
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, #a855f7, #7c3aed);
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top-left-radius: 9px;
+            border-top-right-radius: 9px;
+        }
+
+        .chat-close {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: #0b0b0f;
+        }
+
+        .message {
+            padding: 10px 14px;
+            border-radius: 8px;
+            max-width: 75%;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .message.bot {
+            background-color: #1e1e2a;
+            color: #fff;
+            align-self: flex-start;
+            border-left: 3px solid #a855f7;
+        }
+
+        .message.user {
+            background-color: #a855f7;
+            color: #fff;
+            align-self: flex-end;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 12px;
+            background-color: #111116;
+            border-bottom-left-radius: 9px;
+            border-bottom-right-radius: 9px;
+            border-top: 1px solid #1a1a24;
+        }
+
+        .chat-input {
+            flex: 1;
+            background-color: #1a1a26;
+            border: 1px solid #252538;
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .chat-send {
+            background-color: #a855f7;
+            border: none;
+            color: white;
+            padding: 0 15px;
+            margin-left: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Botão Flutuante da IA */
+        .floating-chat-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #a855f7, #7c3aed);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4);
+            z-index: 999;
+            transition: transform 0.2s;
+        }
+        .floating-chat-btn:hover {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎮 JK HOST BR</h1>
+        <p>Hospedagem de Alta Performance • Proteção DDoS Avançada • Ping Baixo</p>
+    </header>
+
+    <div class="container">
+        
+        <h2>Hospedagem Premium SAMP</h2>
+        <div class="planos-container">
+            
+            <div class="card-plano">
+                <h3>Plano Inicial</h3>
+                <div class="preco">R$ 15,00<span style="font-size: 14px; color: #aaa;">/mês</span></div>
+                <ul class="recursos">
+                    <li>🔹 50 Slots Configurados</li>
+                    <li>🔹 Proteção DDoS Básica</li>
+                    <li>🔹 Uptime Garantido 99.9%</li>
+                    <li>🔹 Suporte via Discord</li>
+                </ul>
+                <a href="https://wa.me/5564993354768?text=Olá! Gostaria de contratar o Plano Inicial de Hospedagem SAMP de R$ 15,00 na JK HOST BR." target="_blank" class="btn-comprar">Contratar</a>
+            </div>
+
+            <div class="card-plano" style="border-color: #00bcff; background: linear-gradient(145deg, #161a2b, #111422);">
+                <h3>Plano Corporativo</h3>
+                <div class="preco">R$ 30,00<span style="font-size: 14px; color: #aaa;">/mês</span></div>
+                <ul class="recursos">
+                    <li>🔹 150 Slots Livres</li>
+                    <li>🔹 Proteção DDoS Avançada</li>
+                    <li>🔹 Suporte 24h Prioritário</li>
+                    <li>🔹 Banco de Dados MySQL</li>
+                </ul>
+                <a href="https://wa.me/5564993354768?text=Olá! Gostaria de contratar o Plano Corporativo de Hospedagem SAMP de R$ 30,00 na JK HOST BR." target="_blank" class="btn-comprar">Contratar</a>
+            </div>
+
+            <div class="card-plano">
+                <h3>Plano Master</h3>
+                <div class="preco">R$ 50,00<span style="font-size: 14px; color: #aaa;">/mês</span></div>
+                <ul class="recursos">
+                    <li>🔹 Slots Ilimitados</li>
+                    <li>🔹 Proteção DDoS Premium</li>
+                    <li>🔹 Subdomínio Grátis</li>
+                    <li>🔹 Painel de Controle Completo</li>
+                </ul>
+                <a href="https://wa.me/5564993354768?text=Olá! Gostaria de contratar o Plano Master de Hospedagem SAMP de R$ 50,00 na JK HOST BR." target="_blank" class="btn-comprar">Contratar</a>
+            </div>
+
+        </div>
+
+        <h2>Estrutura e Sistemas Prontos</h2>
+        <div class="planos-container">
+
+            <div class="card-plano">
+                <h3>Discord Pronto</h3>
+                <div class="preco">R$ 20,00<span style="font-size: 14px; color: #aaa;">/único</span></div>
+                <ul class="recursos">
+                    <li>⚙️ Cargos e Permissões Completas</li>
+                    <li>🤖 Bots de Música e Moderação</li>
+                    <li>📁 Canais de Voz e Texto Organizados</li>
+                    <li>💼 Configuração Pronta para Staff</li>
+                </ul>
+                <a href="https://wa.me/5564993354768?text=Olá! Tenho interesse em adquirir o serviço de Discord Pronto da JK HOST BR." target="_blank" class="btn-comprar">Adquirir</a>
+            </div>
+
+            <div class="card-plano">
+                <h3>GM Pronta + MySQL</h3>
+                <div class="preco">R$ 40,00<span style="font-size: 14px; color: #aaa;">/único</span></div>
+                <ul class="recursos">
+                    <li>🚀 GameMode Otimizada (Sem Erros)</li>
+                    <li>👥 Sistemas de Orgs Atualizados</li>
+                    <li>🔧 Concessionárias e Sistemas de Casas</li>
+                    <li>📥 Instalação Direta e Pronta na Host</li>
+                </ul>
+                <a href="https://wa.me/5564993354768?text=Olá! Quero saber mais sobre a GM Pronta e a instalação da JK HOST BR." target="_blank" class="btn-comprar">Adquirir</a>
+            </div>
+
+        </div>
+
+        <h2>Suporte Técnico e Inteligência Virtual</h2>
+        <div class="planos-container">
+
+            <div class="card-plano">
+                <h3>Administração Dedicada</h3>
+                <div class="preco">R$ 25,00<span style="font-size: 14px; color: #aaa;">/mês</span></div>
+                <ul class="recursos">
+                    <li>🛠️ Configuração de Plugins e Scripts</li>
+                    <li>📈 Correção e Atualização de Bugs</li>
+                    <li>🛡️ Monitoramento de Segurança diário</li>
+                    <li>⚡ Atendimento Técnico Prioritário</li>
+                </ul>
+                <a href="https://wa.me/5564993354768?text=Olá! Preciso do serviço de Administração Dedicada da JK HOST BR." target="_blank" class="btn-comprar">Contratar</a>
+            </div>
+
+            <div class="card-plano card-ia">
+                <h3>Suporte IA 24/7</h3>
+                <div class="preco" style="color: #a855f7;">Grátis<span style="font-size: 14px; color: #fff;"> / No Site</span></div>
+                <ul class="recursos">
+                    <li>🤖 Respostas Instantâneas</li>
+                    <li>💡 Tire dúvidas sobre os planos</li>
+                    <li>🔧 Ajuda com dúvidas de comandos</li>
+                    <li>⏰ Sem filas, disponível agora mesmo</li>
+                </ul>
+                <button onclick="toggleChat()" class="btn-comprar btn-ia">Abrir Chat IA</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="floating-chat-btn" id="floatingBtn" onclick="toggleChat()">🤖</div>
+
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <span>🤖 Assistente Virtual JK HOST</span>
+            <span class="chat-close" onclick="toggleChat()">✖</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">Olá! Eu sou o assistente virtual da JK HOST BR. Como posso te ajudar hoje? Você pode perguntar sobre os planos, preços, GMs prontas ou formas de pagamento!</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Digite sua dúvida aqui..." onkeypress="handleKeyPress(event)">
+            <button class="chat-send" onclick="sendMessage()">></button>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            var chat = document.getElementById("chatWidget");
+            var floatBtn = document.getElementById("floatingBtn");
+            
+            if (chat.style.display === "none" || chat.style.display === "") {
+                chat.style.display = "flex";
+                floatBtn.style.display = "none";
+            } else {
+                chat.style.display = "none";
+                floatBtn.style.display = "flex";
+            }
+        }
+
+        function sendMessage() {
+            var input = document.getElementById("chatInput");
+            var text = input.value.trim();
+            if (text === "") return;
+
+            var messagesContainer = document.getElementById("chatMessages");
+
+            var userDiv = document.createElement("div");
+            userDiv.className = "message user";
+            userDiv.innerText = text;
+            messagesContainer.appendChild(userDiv);
+
+            input.value = "";
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            setTimeout(function() {
+                var botDiv = document.createElement("div");
+                botDiv.className = "message bot";
+                
+                var resposta = "Desculpe, ainda não entendi essa pergunta. Para fechar o seu plano direto com o dono, clique em qualquer botão azul de 'Contratar' no nosso site para ir para o WhatsApp!";
+                var lowerText = text.toLowerCase();
+
+                // 1. CUMPRIMENTOS
+                if (lowerText === "oi" || lowerText === "olá" || lowerText === "ola" || lowerText === "opa" || lowerText === "salve" || lowerText === "eae" || lowerText === "tudo bem") {
+                    resposta = "Olá! Tudo ótimo por aqui na JK HOST BR. Como posso te ajudar? Pergunte sobre nossos 'planos', 'preços', 'gm pronta' ou 'pagamento'!";
+                } 
+                // 2. DUVIDAS SOBRE OS PLANOS / PREÇOS
+                else if (lowerText.includes("plano") || lowerText.includes("preço") || lowerText.includes("valor") || lowerText.includes("host") || lowerText.includes("quanto custa")) {
+                    resposta = "Temos 3 planos principais de Host SAMP na JK HOST BR:\n\n• Inicial: R$ 15,00/mês (50 slots)\n• Corporativo: R$ 30,00/mês (150 slots)\n• Master: R$ 50,00/mês (Slots Ilimitados).\n\nQual deles cabe no seu projeto?";
+                } 
+                // 3. GAMEMODES (GMs)
+                else if (lowerText.includes("gm") || lowerText.includes("gamemode") || lowerText.includes("pronta") || lowerText.includes("script")) {
+                    resposta = "Nossa GM Pronta custa R$ 40,00 (taxa única). Ela vai limpa, otimizada, com sistemas de orgs, concessionária e casas salvando em MySQL. E nós mesmos instalamos na sua host!";
+                } 
+                // 4. DISCORD
+                else if (lowerText.includes("discord") || lowerText.includes("dc") || lowerText.includes("bot")) {
+                    resposta = "Montamos um servidor de Discord profissional para o seu servidor por R$ 20,00 (taxa única). Já vai com cargos configurados, permissões certinhas e bots de música/moderação.";
+                } 
+                // 5. PAGAMENTO
+                else if (lowerText.includes("pagar") || lowerText.includes("pagamento") || lowerText.includes("pix") || lowerText.includes("cartao")) {
+                    resposta = "Aceitamos pagamentos via PIX para liberação imediata! Também aceitamos cartão de crédito. Para receber a chave PIX, clique em 'Contratar' no plano desejado para falar conosco no WhatsApp.";
+                }
+                // 6. LAG / PING / QUALIDADE
+                else if (lowerText.includes("lag") || lowerText.includes("ping") || lowerText.includes("trava") || lowerText.includes("ddos") || lowerText.includes("estavel")) {
+                    resposta = "Nossos servidores contam com Proteção DDoS Avançada em todos os planos e Uptime de 99.9%. O ping é super baixo para o Brasil, garantindo que seu servidor rode liso e sem travamentos!";
+                }
+                // 7. ATIVAÇÃO / QUANTO TEMPO DEMORA
+                else if (lowerText.includes("demora") || lowerText.includes("ativacao") || lowerText.includes("ativa") || lowerText.includes("tempo")) {
+                    resposta = "A ativação é imediata logo após a confirmação do pagamento! Nós te enviamos os dados do painel e os acessos na hora pelo WhatsApp.";
+                }
+                // 8. GERENCIAMENTO / ADMINISTRAÇÃO
+                else if (lowerText.includes("ajuda") || lowerText.includes("suporte") || lowerText.includes("admin") || lowerText.includes("administracao") || lowerText.includes("configurar")) {
+                    resposta = "Caso queira focar só em jogar e deixar a parte técnica conosco, temos o plano de Administração Dedicada por R$ 25,00/mês. Cuidamos de erros, atualizações e segurança da sua GM.";
+                }
+
+                botDiv.innerText = resposta;
+                messagesContainer.appendChild(botDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        }
+    </script>
+
+</body>
+</html>
